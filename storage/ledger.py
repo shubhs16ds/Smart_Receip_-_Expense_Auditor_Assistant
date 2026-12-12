@@ -54,11 +54,16 @@ def save_records(rows):
 
         csv_rows.append(export_row)
 
-    pd.DataFrame(csv_rows).to_csv(
-        LEDGER_CSV,
-        index=False,
-        encoding="utf-8"
-    )
+    try:
+        pd.DataFrame(csv_rows).to_csv(
+            LEDGER_CSV,
+            index=False,
+            encoding="utf-8"
+        )
+    except PermissionError:
+        # JSON is the canonical ledger and has already been saved.
+        # A CSV opened in Excel may be temporarily locked on Windows.
+        print("Warning: expenses.json was saved, but expenses.csv is locked. Close it in Excel and export again from the dashboard.")
 
 
 def initialize_ledger():

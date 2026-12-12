@@ -3,6 +3,4 @@
 venv/
 __pycache__/
 *.py[cod]
-storage/expenses.json
-storage/expenses.csv
-logs/*.log
+.streamlit/secrets.toml
